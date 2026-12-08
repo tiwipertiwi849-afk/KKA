@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayo Mengenal Kecerdasan Artifisial (AI) - Kelas VI SDIT Fajar Ilahi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HALAMAN PEMBUKA (SPLASH SCREEN) -->
+  <section id="splash-screen" class="splash-container">
+    <div class="splash-card">
+      <div class="school-badge">
+        <span class="badge-icon">🏫</span>
+        <span>SDIT FAJAR ILAHI • KELAS VI</span>
+      </div>
+
+      <!-- Ilustrasi Robot AI Interaktif SVG -->
+      <div class="robot-wrapper" aria-hidden="true">
+        <svg class="robot-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="95" fill="#E0F2FE" />
+          <!-- Antena -->
+          <line x1="110" y1="25" x2="110" y2="52" stroke="#0284C7" stroke-width="6" stroke-linecap="round" />
+          <circle class="antenna-bulb" cx="110" cy="20" r="10" fill="#FACC15" />
+          <!-- Telinga -->
+          <rect x="38" y="82" width="16" height="36" rx="8" fill="#38BDF8" />
+          <rect x="166" y="82" width="16" height="36" rx="8" fill="#38BDF8" />
+          <!-- Kepala -->
+          <rect x="52" y="52" width="116" height="86" rx="26" fill="#0284C7" />
+          <rect x="64" y="64" width="92" height="54" rx="16" fill="#0F172A" />
+          <!-- Mata -->
+          <circle class="robot-eye" cx="88" cy="88" r="10" fill="#38BDF8" />
+          <circle class="robot-eye" cx="132" cy="88" r="10" fill="#38BDF8" />
+          <circle cx="91" cy="85" r="3" fill="#FFFFFF" />
+          <circle cx="135" cy="85" r="3" fill="#FFFFFF" />
+          <!-- Mulut -->
+          <path d="M94 105 Q110 116 126 105" stroke="#4ADE80" stroke-width="4" fill="none" stroke-linecap="round" />
+          <!-- Badan -->
+          <rect x="68" y="144" width="84" height="52" rx="18" fill="#0369A1" />
+          <rect x="86" y="156" width="48" height="26" rx="8" fill="#BAE6FD" />
+          <text x="110" y="174" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#0369A1">AI-VI</text>
+          <!-- Tangan -->
+          <path class="robot-arm" d="M68 158 Q40 140 36 118" stroke="#0284C7" stroke-width="10" fill="none" stroke-linecap="round" />
+          <path d="M152 158 Q180 158 184 180" stroke="#0284C7" stroke-width="10" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <h1 class="splash-title">AYO MENGENAL<br /><span>KECERDASAN ARTIFISIAL (AI)</span></h1>
+      <p class="splash-subtitle">
+        Belajar Koding &amp; Kecerdasan Artifisial dengan cara yang seru, interaktif, dan penuh tantangan!
+      </p>
+
+      <button id="btn-start" class="btn-primary btn-large">
+        🚀 MULAI BELAJAR
+      </button>
+    </div>
+  </section>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="main-app" class="app-wrapper hidden">
+    <!-- Header & Navigasi -->
+    <header class="top-header">
+      <div class="brand-area">
+        <span class="brand-logo">🤖</span>
+        <div>
+          <div class="brand-title">AI Kelas VI</div>
+          <div class="brand-school">SDIT Fajar Ilahi</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-sound" class="btn-icon" title="Suara Efek" aria-label="Suara Efek">🔊</button>
+        <button id="btn-menu-toggle" class="btn-icon mobile-only" aria-label="Buka Menu">☰</button>
+      </div>
+    </header>
+
+    <nav id="main-nav" class="nav-bar">
+      <button class="nav-btn active" data-target="beranda">🏠 Beranda</button>
+      <button class="nav-btn" data-target="tujuan">🎯 Tujuan</button>
+      <button class="nav-btn" data-target="materi">📚 Materi</button>
+      <button class="nav-btn" data-target="video">🎬 Video &amp; Dokumen</button>
+      <button class="nav-btn" data-target="aktivitas">🧩 Aktivitas</button>
+      <button class="nav-btn" data-target="permainan">🎮 Permainan</button>
+      <button class="nav-btn" data-target="kuis">📝 Kuis</button>
+      <button class="nav-btn" data-target="evaluasi">🏆 Evaluasi</button>
+      <button class="nav-btn" data-target="profil">👩‍🏫 Profil</button>
+    </nav>
+
+    <main class="content-area">
+      <!-- 1. BERANDA -->
+      <section id="sec-beranda" class="page-section active">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <span class="tag-pill">Mata Pelajaran Koding &amp; AI</span>
+            <h2>Assalamu'alaikum, Sahabat Cerdas! 👋</h2>
+            <p>
+              Selamat datang di media pembelajaran interaktif <strong>SDIT Fajar Ilahi</strong>. Di sini kamu akan diajak mengenal bagaimana komputer bisa belajar, mengenali wajah, hingga menjawab pertanyaan seperti manusia!
+            </p>
+            <div class="hero-buttons">
+              <button class="btn-primary" onclick="navigateTo('tujuan')">🎯 Lihat Tujuan Belajar</button>
+              <button class="btn-secondary" onclick="navigateTo('materi')">📖 Langsung ke Materi</button>
+            </div>
+          </div>
+          <div class="hero-graphic">
+            <div class="mini-card-float">💡 Data + Algoritma = AI</div>
+            <div class="mini-card-float delay-1">🧠 Belajar Pola</div>
+            <div class="mini-card-float delay-2">🛡️ Bijak Berteknologi</div>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Jelajahi Fitur Belajar</h3>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="navigateTo('materi')">
+            <div class="qc-icon">📚</div>
+            <h4>5 Bab Materi Seru</h4>
+            <p>Dilengkapi ilustrasi, simulasi mini, dan contoh nyata sehari-hari.</p>
+          </div>
+          <div class="quick-card" onclick="navigateTo('aktivitas')">
+            <div class="qc-icon">🧩</div>
+            <h4>5 Aktivitas Interaktif</h4>
+            <p>Kelompokkan teknologi AI, susun urutan kerja, dan latih logikamu.</p>
+          </div>
+          <div class="quick-card" onclick="navigateTo('permainan')">
+            <div class="qc-icon">🎮</div>
+            <h4>3 Permainan Edukasi</h4>
+            <p>Kumpulkan skor tertinggi sambil mengasah pemahaman tentang AI.</p>
+          </div>
+          <div class="quick-card" onclick="navigateTo('evaluasi')">
+            <div class="qc-icon">🏆</div>
+            <h4>Kuis &amp; Evaluasi</h4>
+            <p>Uji kemampuanmu dan kirim hasil belajarmu langsung ke guru.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TUJUAN PEMBELAJARAN -->
+      <section id="sec-tujuan" class="page-section">
+        <div class="section-header-box">
+          <h2>🎯 Tujuan Pembelajaran</h2>
+          <p>Setelah mempelajari seluruh materi dan menyelesaikan aktivitas, kamu diharapkan mampu:</p>
+        </div>
+        <div class="objectives-grid" id="objectives-list"></div>
+        <div class="bottom-nav-action">
+          <button class="btn-primary" onclick="navigateTo('materi')">Lanjut ke Materi Pembelajaran ➡️</button>
+        </div>
+      </section>
+
+      <!-- 3. MATERI PEMBELAJARAN -->
+      <section id="sec-materi" class="page-section">
+        <div class="section-header-box">
+          <h2>📚 Materi Pembelajaran AI</h2>
+          <p>Pilih Bab di bawah ini untuk membaca materi, melihat animasi cara kerja, dan mencoba simulasi mini.</p>
+        </div>
+
+        <div class="chapter-tabs" id="chapter-tabs"></div>
+        <div id="chapter-content" class="chapter-display"></div>
+      </section>
+
+      <!-- 4. VIDEO PEMBELAJARAN & GOOGLE DOKUMEN -->
+      <section id="sec-video" class="page-section">
+        <div class="section-header-box">
+          <h2>🎬 Video Pembelajaran &amp; Bahan Ajar</h2>
+          <p>Simak penjelasan visual berikut serta akses modul dan lembar kerja yang telah disiapkan gurumu.</p>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/2ePf9rue1Ao" title="Apa itu Kecerdasan Artifisial?" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <h4>1. Pengenalan Kecerdasan Artifisial (AI) untuk Pelajar</h4>
+            <p>Mengenal perbedaan komputer biasa dengan komputer yang dibekali kecerdasan artifisial.</p>
+          </div>
+          <div class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/f_uwKZIAeM0" title="Cara Kerja Machine Learning" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <h4>2. Bagaimana Komputer Belajar dari Data (Machine Learning)?</h4>
+            <p>Visualisasi sederhana bagaimana mesin mengenali gambar kucing dan anjing melalui latihan data.</p>
+          </div>
+        </div>
+
+        <!-- INTEGRASI GOOGLE DOKUMEN -->
+        <div class="gdocs-panel">
+          <h3>📄 Perangkat Pembelajaran (Google Dokumen)</h3>
+          <p>Klik tombol di bawah ini untuk membuka dokumen pembelajaran dari guru SDIT Fajar Ilahi:</p>
+          <div class="gdocs-buttons">
+            <a id="link-modul" href="#" target="_blank" rel="noopener noreferrer" class="doc-btn doc-blue">
+              📘 Buka Modul Pembelajaran
+            </a>
+            <a id="link-lkpd" href="#" target="_blank" rel="noopener noreferrer" class="doc-btn doc-green">
+              📝 Buka Lembar Kerja Peserta Didik (LKPD)
+            </a>
+            <a id="link-tambahan" href="#" target="_blank" rel="noopener noreferrer" class="doc-btn doc-amber">
+              🌟 Buka Materi Tambahan
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. AKTIVITAS INTERAKTIF -->
+      <section id="sec-aktivitas" class="page-section">
+        <div class="section-header-box">
+          <h2>🧩 Aktivitas Interaktif</h2>
+          <p>Selesaikan kelima tantangan interaktif berikut untuk melatih pemahamanmu secara langsung!</p>
+        </div>
+
+        <div class="activity-tabs">
+          <button class="act-tab active" data-act="1">1. Kelompokkan AI</button>
+          <button class="act-tab" data-act="2">2. Urutan Cara Kerja</button>
+          <button class="act-tab" data-act="3">3. Cocokkan Istilah</button>
+          <button class="act-tab" data-act="4">4. Detektif Data &amp; Pola</button>
+          <button class="act-tab" data-act="5">5. Analisis Ilustrasi</button>
+        </div>
+
+        <div id="activity-workspace" class="workspace-card"></div>
+      </section>
+
+      <!-- 6. PERMAINAN EDUKASI -->
+      <section id="sec-permainan" class="page-section">
+        <div class="section-header-box">
+          <h2>🎮 Zona Permainan Edukasi</h2>
+          <p>Pilih permainan dan raih skor setinggi mungkin!</p>
+        </div>
+
+        <div class="game-selector">
+          <button class="game-select-btn active" data-game="1">🤖 Game 1: Tebak Teknologi AI</button>
+          <button class="game-select-btn" data-game="2">🔗 Game 2: Pasangkan Istilah AI</button>
+          <button class="game-select-btn" data-game="3">⚙️ Game 3: Susun Alur AI</button>
+        </div>
+
+        <div id="game-arena" class="workspace-card"></div>
+      </section>
+
+      <!-- 7. KUIS INTERAKTIF -->
+      <section id="sec-kuis" class="page-section">
+        <div class="section-header-box">
+          <h2>📝 Kuis Interaktif (10 Soal Latihan)</h2>
+          <p>Jawab setiap soal dan lihat langsung penjelasan jawabannya. Nilai kuis akan tersimpan otomatis untuk laporan evaluasimu!</p>
+        </div>
+        <div id="quiz-container" class="workspace-card"></div>
+      </section>
+
+      <!-- 8. EVALUASI PEMBELAJARAN -->
+      <section id="sec-evaluasi" class="page-section">
+        <div class="section-header-box">
+          <h2>🏆 Evaluasi Akhir Pembelajaran</h2>
+          <p>Isi identitasmu dengan benar, kerjakan 10 soal evaluasi, dan hasilmu akan otomatis tercatat ke Google Spreadsheet Guru.</p>
+        </div>
+        <div id="eval-container" class="workspace-card"></div>
+      </section>
+
+      <!-- 9. PROFIL PENGEMBANG -->
+      <section id="sec-profil" class="page-section">
+        <div class="profile-card">
+          <div class="profile-avatar">👩‍🏫</div>
+          <h2>Profil Pengembang Media</h2>
+          <p class="profile-role">Guru Koding dan Kecerdasan Artifisial • SDIT Fajar Ilahi</p>
+          <div class="profile-details">
+            <div class="detail-row"><strong>Judul Media:</strong> Ayo Mengenal Kecerdasan Artifisial (AI)</div>
+            <div class="detail-row"><strong>Sasaran:</strong> Peserta Didik Kelas VI Sekolah Dasar</div>
+            <div class="detail-row"><strong>Instansi:</strong> SDIT Fajar Ilahi</div>
+            <div class="detail-row"><strong>Teknologi:</strong> HTML5, CSS3, JavaScript, Google Apps Script, Google Spreadsheet &amp; Google Dokumen</div>
+            <div class="detail-row"><strong>Tujuan Pengembangan:</strong> Menghadirkan pengalaman belajar Koding dan AI yang aktif, kontekstual, menyenangkan, serta menanamkan adab dan etika digital Islami dalam pemanfaatan teknologi.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
